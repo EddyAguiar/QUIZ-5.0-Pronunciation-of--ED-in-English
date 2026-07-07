@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Flashcards • Pronunciation of -ED in English</title>
+    <style>
+        :root {
+            --ed-id: #4f7df3;
+            --ed-t: #10b981;
+            --ed-d: #f59e0b;
+            --voiced: #8b5cf6;
+            --unvoiced: #ef4444;
+            --exceptions: #e74c3c;
+            --practice: #7B1FA2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8fafc;
+            padding: 16px;
+            max-width: 1200px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            color: #0f172a;
+            text-align: center;
+            margin-bottom: 0.25rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #475569;
+            margin-bottom: 20px;
+            font-style: italic;
+            font-size: 0.95rem;
+        }
+
+        .audio-link-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .audio-link-container a {
+            display: inline-block;
+            background: #1a7a5a;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: 0.3s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        .audio-link-container a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+            background: #0e5a3e;
+        }
+
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+            justify-content: center;
+        }
+
+        .category-btn {
+            padding: 6px 16px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+        .category-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .ed-id-btn { background-color: var(--ed-id); color: white; }
+        .ed-t-btn { background-color: var(--ed-t); color: white; }
+        .ed-d-btn { background-color: var(--ed-d); color: white; }
+        .voiced-btn { background-color: var(--voiced); color: white; }
+        .unvoiced-btn { background-color: var(--unvoiced); color: white; }
+        .exceptions-btn { background-color: var(--exceptions); color: white; }
+        .practice-btn { background-color: var(--practice); color: white; }
+
+        .flashcards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 20px;
+        }
+
+        .flashcard {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            padding: 18px;
+            cursor: pointer;
+            transition: all 0.25s;
+            border-left: 6px solid;
+            position: relative;
+        }
+        .flashcard:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.1);
+        }
+        .flashcard.ed-id { border-color: var(--ed-id); }
+        .flashcard.ed-t { border-color: var(--ed-t); }
+        .flashcard.ed-d { border-color: var(--ed-d); }
+        .flashcard.voiced { border-color: var(--voiced); }
+        .flashcard.unvoiced { border-color: var(--unvoiced); }
+        .flashcard.exceptions { border-color: var(--exceptions); }
+        .flashcard.practice { border-color: var(--practice); }
+
+        .flashcard-header {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            pointer-events: none;
+        }
+        .flashcard-header .emoji { font-size: 1.4rem; }
+
+        .content { display: none; }
+        .content.active { display: block; animation: fadeIn 0.3s ease; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question {
+            background: #f1f5f9;
+            padding: 10px;
+            border-radius: 14px;
+            font-weight: 500;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            pointer-events: none;
+        }
+
+        .answer, .explanation, .examples, .tip, .structure {
+            padding: 12px;
+            border-radius: 12px;
+            margin: 10px 0;
+            pointer-events: none;
+        }
+        .answer { background: #e0f2fe; border-left: 3px solid var(--ed-id); }
+        .explanation { background: #dcfce7; border-left: 3px solid var(--ed-t); }
+        .examples { background: #fff3e0; border-left: 3px solid var(--ed-d); }
+        .tip { background: #fff1cf; border-left: 3px solid #f4b942; }
+        .structure { background: #e6f0ff; border-left: 3px solid #4caf50; font-family: monospace; }
+        .practice-content { background: #f9eefc; padding: 12px; border-radius: 12px; margin: 10px 0; border-left: 3px solid var(--practice); }
+
+        .example-item {
+            margin-bottom: 8px;
+            padding: 6px 6px 6px 20px;
+            position: relative;
+            background: #fafafa;
+            border-radius: 8px;
+        }
+        .example-item:before { content: "→"; position: absolute; left: 4px; color: #4b5563; }
+        .example-item .example-text {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+        .example-item .example-en { font-weight: 500; }
+        .example-item .example-pt { color: #475569; font-size: 0.9rem; }
+
+        .practice-item {
+            margin-bottom: 16px;
+            padding: 12px;
+            background: #ffffffcc;
+            border-radius: 16px;
+            border-left: 3px solid var(--practice);
+        }
+        .practice-question { font-weight: 700; color: #7B1FA2; margin-bottom: 8px; }
+
+        .quiz-options {
+            list-style: none;
+            padding-left: 0;
+            margin: 6px 0;
+        }
+        .quiz-options li {
+            background: #f8fafc;
+            margin: 5px 0;
+            padding: 8px 14px;
+            border-radius: 30px;
+            cursor: pointer;
+            border: 1px solid #e2e8f0;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+        .quiz-options li:hover {
+            background: #e2e8f0;
+            transform: translateX(3px);
+        }
+        .correct { background: #a8e6b8 !important; border-color: #1a7a3a !important; color: #0a3a1a; }
+        .incorrect { background: #f8b8b8 !important; border-color: #a02020 !important; color: #5a1010; }
+
+        .practice-answer {
+            background: #f0f4ff;
+            padding: 8px 12px;
+            border-radius: 14px;
+            margin-top: 8px;
+            display: none;
+            font-size: 0.9rem;
+        }
+        .practice-answer.active { display: block; }
+
+        .audio-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 6px 0 4px;
+            pointer-events: auto;
+            position: relative;
+            z-index: 5;
+        }
+        .audio-btn {
+            background: #eef2f6;
+            border: none;
+            border-radius: 30px;
+            padding: 3px 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #1f2a44;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            pointer-events: auto;
+            position: relative;
+            z-index: 10;
+        }
+        .audio-btn:hover { background: #d0d9e6; }
+        .audio-btn.playing { background: #4f7df3; color: white; }
+        .audio-btn.playing::after {
+            content: " ▶";
+            font-size: 0.7rem;
+        }
+
+        .pronunciation-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            margin: 8px 0;
+        }
+        .pronunciation-grid .pron-item {
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+        }
+        .pronunciation-grid .pron-item .pron-sound {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        .pronunciation-grid .pron-item .pron-examples {
+            font-size: 0.85rem;
+            color: #475569;
+            margin-top: 4px;
+        }
+        .pronunciation-grid .pron-item .pron-tag {
+            display: inline-block;
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: white;
+            margin-top: 4px;
+        }
+        .pronunciation-grid .pron-item .pron-tag.id { background: var(--ed-id); }
+        .pronunciation-grid .pron-item .pron-tag.t { background: var(--ed-t); }
+        .pronunciation-grid .pron-item .pron-tag.d { background: var(--ed-d); }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 8px 0;
+        }
+        .comparison-grid .comp-item {
+            background: #f8fafc;
+            padding: 10px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+        .comparison-grid .comp-item strong {
+            display: block;
+            color: #0f172a;
+            font-size: 1rem;
+        }
+        .comparison-grid .comp-item .comp-desc {
+            font-size: 0.85rem;
+            color: #475569;
+            margin-top: 4px;
+        }
+
+        .hidden { display: none; }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #777;
+            padding: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+        footer a { color: #1d4b8f; text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+
+        .practice-section-title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--practice);
+            margin: 12px 0 8px;
+            padding: 6px 12px;
+            background: #f3e8f7;
+            border-radius: 30px;
+            display: inline-block;
+        }
+
+        .rule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 8px 0;
+            font-size: 0.85rem;
+        }
+        .rule-table th {
+            background: #e2e8f0;
+            padding: 8px;
+            text-align: left;
+            font-weight: 600;
+        }
+        .rule-table td {
+            padding: 6px 8px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .rule-table .sound-id { color: var(--ed-id); font-weight: 700; }
+        .rule-table .sound-t { color: var(--ed-t); font-weight: 700; }
+        .rule-table .sound-d { color: var(--ed-d); font-weight: 700; }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 8px 0;
+        }
+        .feature-list li {
+            padding: 6px 12px;
+            background: #f8fafc;
+            margin: 4px 0;
+            border-radius: 8px;
+            border-left: 3px solid var(--ed-id);
+        }
+        .feature-list li strong {
+            color: var(--ed-id);
+        }
+
+        @media (max-width: 640px) {
+            body { padding: 12px; }
+            .flashcards-container { grid-template-columns: 1fr; }
+            .category-btn { padding: 5px 12px; font-size: 0.8rem; }
+            h1 { font-size: 1.5rem; }
+            .pronunciation-grid { grid-template-columns: 1fr; }
+            .comparison-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <h1>🎯 Pronunciation of -ED in English</h1>
+    <div class="subtitle">🔊 Clique nos cards para explorar as regras · Áudio para cada palavra</div>
+
+    <div class="audio-link-container">
+        <a href="How-to-Pronounce-ED.mp3" target="_blank">🔊 Ouvir áudio completo: How to Pronounce -ED</a>
+    </div>
+
+    <div class="categories">
+        <button class="category-btn ed-id-btn" onclick="filterCards('ed-id')">/ɪd/</button>
+        <button class="category-btn ed-t-btn" onclick="filterCards('ed-t')">/t/</button>
+        <button class="category-btn ed-d-btn" onclick="filterCards('ed-d')">/d/</button>
+        <button class="category-btn voiced-btn" onclick="filterCards('voiced')">🔊 Voiced</button>
+        <button class="category-btn unvoiced-btn" onclick="filterCards('unvoiced')">🔇 Unvoiced</button>
+        <button class="category-btn exceptions-btn" onclick="filterCards('exceptions')">⚠️ Exceções</button>
+        <button class="category-btn practice-btn" onclick="filterCards('practice')">📝 Prática</button>
+        <button class="category-btn" onclick="filterCards('all')" style="background: #2d3748; color: white;">📚 Todos</button>
+    </div>
+
+    <div class="flashcards-container" id="flashcardContainer"></div>
+
+    <footer>
+        Preparação para Exames • Cambridge • IELTS • TOEFL • Duolingo English Test (DET)<br>
+        <span class="copyright">© English VClass • Edson D'Aguiar</span>
+        • Agende Aulas <a href="https://wa.me/5541991725009" target="_blank">• VClass English •</a>
+    </footer>
+
+    <script>
+        // ===== FUNÇÃO PARA EMBARALHAR ARRAY =====
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // ===== DADOS DOS FLASHCARDS =====
+        const flashcardData = [
+            // ===== REGRA /ɪd/ =====
+            {
+                id: 'ed-id-1',
+                emoji: '🔊',
+                title: 'Rule: /ɪd/ Sound',
+                borderClass: 'ed-id',
+                question: 'When is -ED pronounced as /ɪd/?',
+                answer: 'When the base verb ends in /t/ or /d/ sounds. This adds an extra syllable.',
+                features: [
+                    { feature: 'Ends in /t/', description: 'want → wanted' },
+                    { feature: 'Ends in /d/', description: 'end → ended' },
+                    { feature: 'Extra Syllable', description: 'The -ed adds an extra syllable to the word' }
+                ],
+                examples: [
+                    { en: "want", pt: "querer", ed: "wanted" },
+                    { en: "need", pt: "precisar", ed: "needed" },
+                    { en: "end", pt: "terminar", ed: "ended" },
+                    { en: "start", pt: "começar", ed: "started" },
+                    { en: "visit", pt: "visitar", ed: "visited" },
+                    { en: "decide", pt: "decidir", ed: "decided" },
+                    { en: "include", pt: "incluir", ed: "included" },
+                    { en: "divide", pt: "dividir", ed: "divided" }
+                ],
+                tip: 'Sempre que o verbo termina em /t/ ou /d/, o -ED é pronunciado como /ɪd/ (ex: wanted, needed).'
+            },
+            // ===== REGRA /t/ =====
+            {
+                id: 'ed-t-1',
+                emoji: '🔇',
+                title: 'Rule: /t/ Sound',
+                borderClass: 'ed-t',
+                question: 'When is -ED pronounced as /t/?',
+                answer: 'When the base verb ends in an unvoiced sound (p, f, s, ʃ, tʃ, k). No extra syllable.',
+                features: [
+                    { feature: 'Ends in /p/', description: 'hope → hoped' },
+                    { feature: 'Ends in /f/', description: 'laugh → laughed' },
+                    { feature: 'Ends in /s/', description: 'fax → faxed' },
+                    { feature: 'Ends in /ʃ/', description: 'wash → washed' },
+                    { feature: 'Ends in /tʃ/', description: 'watch → watched' },
+                    { feature: 'Ends in /k/', description: 'like → liked' }
+                ],
+                examples: [
+                    { en: "hope", pt: "esperar", ed: "hoped" },
+                    { en: "laugh", pt: "rir", ed: "laughed" },
+                    { en: "fax", pt: "enviar fax", ed: "faxed" },
+                    { en: "wash", pt: "lavar", ed: "washed" },
+                    { en: "watch", pt: "assistir", ed: "watched" },
+                    { en: "like", pt: "gostar", ed: "liked" },
+                    { en: "help", pt: "ajudar", ed: "helped" },
+                    { en: "kiss", pt: "beijar", ed: "kissed" },
+                    { en: "fix", pt: "consertar", ed: "fixed" },
+                    { en: "dance", pt: "dançar", ed: "danced" }
+                ],
+                tip: 'Verbos terminados em sons unvoiced (p, f, s, ʃ, tʃ, k) recebem /t/ no -ED.'
+            },
+            // ===== REGRA /d/ =====
+            {
+                id: 'ed-d-1',
+                emoji: '🔊',
+                title: 'Rule: /d/ Sound',
+                borderClass: 'ed-d',
+                question: 'When is -ED pronounced as /d/?',
+                answer: 'When the base verb ends in a voiced sound (all other sounds). No extra syllable.',
+                features: [
+                    { feature: 'Voiced Sounds', description: 'All other sounds not listed above' },
+                    { feature: 'Vowel Sounds', description: 'play → played, allow → allowed' },
+                    { feature: 'Voiced Consonants', description: 'beg → begged, rub → rubbed' }
+                ],
+                examples: [
+                    { en: "play", pt: "jogar/tocar", ed: "played" },
+                    { en: "allow", pt: "permitir", ed: "allowed" },
+                    { en: "beg", pt: "implorar", ed: "begged" },
+                    { en: "call", pt: "chamar", ed: "called" },
+                    { en: "clean", pt: "limpar", ed: "cleaned" },
+                    { en: "offer", pt: "oferecer", ed: "offered" },
+                    { en: "love", pt: "amar", ed: "loved" },
+                    { en: "use", pt: "usar", ed: "used" },
+                    { en: "amaze", pt: "surpreender", ed: "amazed" },
+                    { en: "rub", pt: "esfregar", ed: "rubbed" },
+                    { en: "claim", pt: "reivindicar", ed: "claimed" },
+                    { en: "enjoy", pt: "aproveitar", ed: "enjoyed" }
+                ],
+                tip: 'Verbos terminados em sons voiced (vogais e consoantes sonoras) recebem /d/ no -ED.'
+            },
+            // ===== VOICED vs UNVOICED =====
+            {
+                id: 'voiced-1',
+                emoji: '🔊',
+                title: 'Voiced Sounds',
+                borderClass: 'voiced',
+                question: 'What are voiced sounds?',
+                answer: 'Sounds produced with vibration of the vocal cords. Touch your throat - you should feel a vibration.',
+                features: [
+                    { feature: 'Voiced Consonants', description: 'b, d, g, v, z, m, n, l, r, j' },
+                    { feature: 'Vowel Sounds', description: 'All vowels are voiced' },
+                    { feature: 'Examples', description: 'play, allow, beg, call, clean' }
+                ],
+                examples: [
+                    { en: "play", pt: "jogar/tocar", ed: "played" },
+                    { en: "allow", pt: "permitir", ed: "allowed" },
+                    { en: "beg", pt: "implorar", ed: "begged" },
+                    { en: "call", pt: "chamar", ed: "called" },
+                    { en: "love", pt: "amar", ed: "loved" },
+                    { en: "amaze", pt: "surpreender", ed: "amazed" }
+                ],
+                tip: 'Toque sua garganta enquanto fala "zzzz" - sentirá a vibração. Esses são sons voiced.'
+            },
+            {
+                id: 'unvoiced-1',
+                emoji: '🔇',
+                title: 'Unvoiced Sounds',
+                borderClass: 'unvoiced',
+                question: 'What are unvoiced sounds?',
+                answer: 'Sounds produced without vibration of the vocal cords. Touch your throat - you should feel NO vibration.',
+                features: [
+                    { feature: 'Unvoiced Consonants', description: 'p, f, s, ʃ, tʃ, k, θ' },
+                    { feature: 'Examples', description: 'hope, laugh, fax, wash, watch, like' },
+                    { feature: 'Key Rule', description: 'Unvoiced sounds → /t/ pronunciation of -ED' }
+                ],
+                examples: [
+                    { en: "hope", pt: "esperar", ed: "hoped" },
+                    { en: "laugh", pt: "rir", ed: "laughed" },
+                    { en: "fax", pt: "enviar fax", ed: "faxed" },
+                    { en: "wash", pt: "lavar", ed: "washed" },
+                    { en: "watch", pt: "assistir", ed: "watched" },
+                    { en: "like", pt: "gostar", ed: "liked" }
+                ],
+                tip: 'Toque sua garganta enquanto fala "ssss" - não sentirá vibração. Esses são sons unvoiced.'
+            },
+            // ===== EXCEÇÕES =====
+            {
+                id: 'exceptions-1',
+                emoji: '⚠️',
+                title: 'Exceptions - Adjectives',
+                borderClass: 'exceptions',
+                question: 'What are the exceptions to the -ED pronunciation rules?',
+                answer: 'Some adjectives ending in -ED are pronounced with /ɪd/ even when the base verb doesn\'t end in /t/ or /d/.',
+                features: [
+                    { feature: 'Adjectives', description: 'aged, blessed, crooked, dogged, learned, naked, ragged, wicked, wretched' },
+                    { feature: 'Rule', description: 'These adjectives always pronounce -ED as /ɪd/' },
+                    { feature: 'Contrast', description: 'When used as verbs, they follow the normal rules' }
+                ],
+                examples: [
+                    { en: "aged (adj.)", pt: "idoso", ed: "/ɪd/ - an aged man" },
+                    { en: "blessed (adj.)", pt: "abençoado", ed: "/ɪd/ - a blessed nuisance" },
+                    { en: "crooked (adj.)", pt: "torto", ed: "/ɪd/ - a crooked path" },
+                    { en: "dogged (adj.)", pt: "persistente", ed: "/ɪd/ - dogged persistence" },
+                    { en: "learned (adj.)", pt: "erudito", ed: "/ɪd/ - a learned professor" },
+                    { en: "naked (adj.)", pt: "nu", ed: "/ɪd/ - a naked body" },
+                    { en: "ragged (adj.)", pt: "esfarrapado", ed: "/ɪd/ - ragged clothes" },
+                    { en: "wicked (adj.)", pt: "mau/perverso", ed: "/ɪd/ - a wicked witch" },
+                    { en: "wretched (adj.)", pt: "miserável", ed: "/ɪd/ - a wretched beggar" }
+                ],
+                tip: 'Exceções: aged, blessed, crooked, dogged, learned, naked, ragged, wicked, wretched - sempre /ɪd/ como adjetivos.'
+            },
+            // ===== REGRAS COMPLETAS =====
+            {
+                id: 'rules-1',
+                emoji: '📋',
+                title: 'Complete Rules Summary',
+                borderClass: 'ed-id',
+                question: 'Summary of all -ED pronunciation rules?',
+                answer: 'Three ways to pronounce -ED: /ɪd/, /t/, or /d/. The pronunciation depends on the final sound of the base verb.',
+                rules: [
+                    { sound: '/ɪd/', examples: 'wanted, needed, ended, started', condition: 'Base verb ends in /t/ or /d/' },
+                    { sound: '/t/', examples: 'hoped, laughed, watched, liked', condition: 'Base verb ends in unvoiced sound (p, f, s, ʃ, tʃ, k)' },
+                    { sound: '/d/', examples: 'played, allowed, called, loved', condition: 'Base verb ends in voiced sound (all others)' }
+                ],
+                tip: 'Lembre-se: é o SOM final do verbo que importa, não a letra! Ex: "fax" termina em "x" mas som /s/ → /t/.'
+            }
+        ];
+
+        // ===== PRÁTICA: 5 SEÇÕES COM MAIS EXERCÍCIOS =====
+        function createPracticeItems(questions) {
+            return questions.map(q => {
+                const shuffledOptions = shuffleArray([...q.options]);
+                return {
+                    q: q.q,
+                    options: shuffledOptions,
+                    answer: q.answer
+                };
+            });
+        }
+
+        const practiceSections = [
+            {
+                title: '🔍 Choose the Correct Pronunciation',
+                items: createPracticeItems([
+                    { q: '1. "wanted" - Como se pronuncia o -ED?', options: ['/ɪd/', '/t/', '/d/'], answer: '/ɪd/' },
+                    { q: '2. "hoped" - Como se pronuncia o -ED?', options: ['/t/', '/ɪd/', '/d/'], answer: '/t/' },
+                    { q: '3. "played" - Como se pronuncia o -ED?', options: ['/d/', '/t/', '/ɪd/'], answer: '/d/' },
+                    { q: '4. "laughed" - Como se pronuncia o -ED?', options: ['/t/', '/d/', '/ɪd/'], answer: '/t/' },
+                    { q: '5. "needed" - Como se pronuncia o -ED?', options: ['/ɪd/', '/t/', '/d/'], answer: '/ɪd/' },
+                    { q: '6. "called" - Como se pronuncia o -ED?', options: ['/d/', '/ɪd/', '/t/'], answer: '/d/' },
+                    { q: '7. "watched" - Como se pronuncia o -ED?', options: ['/t/', '/ɪd/', '/d/'], answer: '/t/' },
+                    { q: '8. "ended" - Como se pronuncia o -ED?', options: ['/ɪd/', '/t/', '/d/'], answer: '/ɪd/' },
+                    { q: '9. "loved" - Como se pronuncia o -ED?', options: ['/d/', '/ɪd/', '/t/'], answer: '/d/' },
+                    { q: '10. "kissed" - Como se pronuncia o -ED?', options: ['/t/', '/ɪd/', '/d/'], answer: '/t/' }
+                ])
+            },
+            {
+                title: '🔊 Voiced vs Unvoiced - Identify the Sound',
+                items: createPracticeItems([
+                    { q: '1. "play" - O som final é voiced ou unvoiced?', options: ['Voiced', 'Unvoiced'], answer: 'Voiced' },
+                    { q: '2. "hope" - O som final é voiced ou unvoiced?', options: ['Unvoiced', 'Voiced'], answer: 'Unvoiced' },
+                    { q: '3. "laugh" - O som final é voiced ou unvoiced?', options: ['Unvoiced', 'Voiced'], answer: 'Unvoiced' },
+                    { q: '4. "beg" - O som final é voiced ou unvoiced?', options: ['Voiced', 'Unvoiced'], answer: 'Voiced' },
+                    { q: '5. "watch" - O som final é voiced ou unvoiced?', options: ['Unvoiced', 'Voiced'], answer: 'Unvoiced' },
+                    { q: '6. "love" - O som final é voiced ou unvoiced?', options: ['Voiced', 'Unvoiced'], answer: 'Voiced' },
+                    { q: '7. "like" - O som final é voiced ou unvoiced?', options: ['Unvoiced', 'Voiced'], answer: 'Unvoiced' },
+                    { q: '8. "call" - O som final é voiced ou unvoiced?', options: ['Voiced', 'Unvoiced'], answer: 'Voiced' },
+                    { q: '9. "wash" - O som final é voiced ou unvoiced?', options: ['Unvoiced', 'Voiced'], answer: 'Unvoiced' },
+                    { q: '10. "clean" - O som final é voiced ou unvoiced?', options: ['Voiced', 'Unvoiced'], answer: 'Voiced' }
+                ])
+            },
+            {
+                title: '⚠️ Exceptions & Irregular Cases',
+                items: createPracticeItems([
+                    { q: '1. "aged" (como adjetivo) - Como se pronuncia o -ED?', options: ['/ɪd/', '/d/', '/t/'], answer: '/ɪd/' },
+                    { q: '2. "learned" (como adjetivo) - Como se pronuncia o -ED?', options: ['/ɪd/', '/d/', '/t/'], answer: '/ɪd/' },
+                    { q: '3. "wicked" (como adjetivo) - Como se pronuncia o -ED?', options: ['/ɪd/', '/d/', '/t/'], answer: '/ɪd/' },
+                    { q: '4. "naked" (como adjetivo) - Como se pronuncia o -ED?', options: ['/ɪd/', '/d/', '/t/'], answer: '/ɪd/' },
+                    { q: '5. "blessed" (como adjetivo) - Como se pronuncia o -ED?', options: ['/ɪd/', '/d/', '/t/'], answer: '/ɪd/' },
+                    { q: '6. "crooked" (como adjetivo) - Como se pronuncia o -ED?', options: ['/ɪd/', '/d/', '/t/'], answer: '/ɪd/' }
+                ])
+            },
+            {
+                title: '🎯 Mixed Practice - All Rules',
+                items: createPracticeItems([
+                    { q: '1. "allowed" - Como se pronuncia o -ED?', options: ['/d/', '/t/', '/ɪd/'], answer: '/d/' },
+                    { q: '2. "fixed" - Como se pronuncia o -ED?', options: ['/t/', '/ɪd/', '/d/'], answer: '/t/' },
+                    { q: '3. "started" - Como se pronuncia o -ED?', options: ['/ɪd/', '/t/', '/d/'], answer: '/ɪd/' },
+                    { q: '4. "offered" - Como se pronuncia o -ED?', options: ['/d/', '/ɪd/', '/t/'], answer: '/d/' },
+                    { q: '5. "danced" - Como se pronuncia o -ED?', options: ['/t/', '/ɪd/', '/d/'], answer: '/t/' },
+                    { q: '6. "decided" - Como se pronuncia o -ED?', options: ['/ɪd/', '/t/', '/d/'], answer: '/ɪd/' },
+                    { q: '7. "rubbed" - Como se pronuncia o -ED?', options: ['/d/', '/t/', '/ɪd/'], answer: '/d/' },
+                    { q: '8. "helped" - Como se pronuncia o -ED?', options: ['/t/', '/ɪd/', '/d/'], answer: '/t/' },
+                    { q: '9. "divided" - Como se pronuncia o -ED?', options: ['/ɪd/', '/t/', '/d/'], answer: '/ɪd/' },
+                    { q: '10. "cleaned" - Como se pronuncia o -ED?', options: ['/d/', '/ɪd/', '/t/'], answer: '/d/' }
+                ])
+            },
+            {
+                title: '📝 Identify the Rule Applied',
+                items: createPracticeItems([
+                    { q: '1. "wanted" - Qual regra se aplica?', options: ['Termina em /t/ ou /d/ → /ɪd/', 'Termina em unvoiced → /t/', 'Termina em voiced → /d/'], answer: 'Termina em /t/ ou /d/ → /ɪd/' },
+                    { q: '2. "laughed" - Qual regra se aplica?', options: ['Termina em unvoiced → /t/', 'Termina em /t/ ou /d/ → /ɪd/', 'Termina em voiced → /d/'], answer: 'Termina em unvoiced → /t/' },
+                    { q: '3. "played" - Qual regra se aplica?', options: ['Termina em voiced → /d/', 'Termina em unvoiced → /t/', 'Termina em /t/ ou /d/ → /ɪd/'], answer: 'Termina em voiced → /d/' },
+                    { q: '4. "needed" - Qual regra se aplica?', options: ['Termina em /t/ ou /d/ → /ɪd/', 'Termina em unvoiced → /t/', 'Termina em voiced → /d/'], answer: 'Termina em /t/ ou /d/ → /ɪd/' },
+                    { q: '5. "watched" - Qual regra se aplica?', options: ['Termina em unvoiced → /t/', 'Termina em /t/ ou /d/ → /ɪd/', 'Termina em voiced → /d/'], answer: 'Termina em unvoiced → /t/' },
+                    { q: '6. "called" - Qual regra se aplica?', options: ['Termina em voiced → /d/', 'Termina em unvoiced → /t/', 'Termina em /t/ ou /d/ → /ɪd/'], answer: 'Termina em voiced → /d/' }
+                ])
+            }
+        ];
+
+        // ===== RENDERIZA FLASHCARDS =====
+        function renderFlashcards() {
+            const container = document.getElementById('flashcardContainer');
+            let html = '';
+
+            // Flashcards principais
+            flashcardData.forEach(card => {
+                let examplesHtml = '';
+                let featuresHtml = '';
+                let rulesHtml = '';
+
+                // Features
+                if (card.features) {
+                    featuresHtml = `
+                        <ul class="feature-list">
+                            ${card.features.map(f => `
+                                <li><strong>${f.feature}:</strong> ${f.description}</li>
+                            `).join('')}
+                        </ul>
+                    `;
+                }
+
+                // Exemplos
+                if (card.examples) {
+                    examplesHtml = `
+                        <div class="examples">
+                            <p><strong>Exemplos com áudio:</strong></p>
+                            ${card.examples.map(ex => `
+                                <div class="example-item">
+                                    <div class="example-text">
+                                        <span class="example-en">${ex.en}</span>
+                                        <span class="example-pt">→ ${ex.pt}</span>
+                                        ${ex.ed ? `<span style="background:#e2e8f0;padding:0 8px;border-radius:12px;font-weight:600;font-size:0.8rem;">${ex.ed}</span>` : ''}
+                                    </div>
+                                    <div class="audio-row">
+                                        <button class="audio-btn" data-phrase="${ex.ed || ex.en}" data-accent="us">🔊 US</button>
+                                        <button class="audio-btn" data-phrase="${ex.ed || ex.en}" data-accent="uk">🔊 UK</button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                }
+
+                // Rules (tabela)
+                if (card.rules) {
+                    rulesHtml = `
+                        <div class="examples">
+                            <table class="rule-table">
+                                <thead>
+                                    <tr>
+                                        <th>Pronúncia</th>
+                                        <th>Exemplos</th>
+                                        <th>Condição</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${card.rules.map(r => `
+                                        <tr>
+                                            <td class="sound-${r.sound.replace('/','').replace('/','')}">${r.sound}</td>
+                                            <td>${r.examples}</td>
+                                            <td>${r.condition}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+                }
+
+                let contentHtml = `
+                    <div class="question">${card.question}</div>
+                    <div class="content">
+                        ${card.answer ? `<div class="answer">${card.answer}</div>` : ''}
+                        ${featuresHtml}
+                        ${rulesHtml}
+                        ${examplesHtml}
+                        ${card.tip ? `<div class="tip">${card.tip}</div>` : ''}
+                    </div>
+                `;
+
+                html += `
+                    <div class="flashcard ${card.borderClass}" onclick="revealContent(this)">
+                        <div class="flashcard-header"><span class="emoji">${card.emoji}</span> ${card.title}</div>
+                        <div class="content">
+                            ${contentHtml}
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Flashcards de prática
+            practiceSections.forEach((section) => {
+                let practiceItemsHtml = '';
+                section.items.forEach((item) => {
+                    const optionsHtml = item.options.map(opt => 
+                        `<li onclick="checkAnswer(this, '${opt.replace(/'/g, "\\'")}')">${opt}</li>`
+                    ).join('');
+
+                    practiceItemsHtml += `
+                        <div class="practice-item">
+                            <div class="practice-question">${item.q}</div>
+                            <ul class="quiz-options">${optionsHtml}</ul>
+                            <div class="practice-answer">✅ <strong>${item.answer}</strong></div>
+                        </div>
+                    `;
+                });
+
+                html += `
+                    <div class="flashcard practice" onclick="revealContent(this)">
+                        <div class="flashcard-header"><span class="emoji">📝</span> ${section.title}</div>
+                        <div class="content">
+                            <div class="question">${section.title}</div>
+                            <div class="content">
+                                <div class="practice-content">
+                                    ${practiceItemsHtml}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // ===== FUNÇÕES DE INTERAÇÃO =====
+        function revealContent(card) {
+            if (event && event.target && event.target.closest('.audio-btn')) {
+                return;
+            }
+
+            const contents = card.querySelectorAll('.content');
+            let foundActive = false;
+            contents.forEach(content => {
+                if (!foundActive && !content.classList.contains('active')) {
+                    content.classList.add('active');
+                    foundActive = true;
+                } else if (foundActive) {
+                    content.classList.remove('active');
+                }
+            });
+            if (!foundActive) {
+                contents.forEach(content => content.classList.remove('active'));
+                if (contents[0]) contents[0].classList.add('active');
+            }
+        }
+
+        function checkAnswer(element, correctAnswer) {
+            const selected = element.textContent.trim();
+            const isCorrect = selected === correctAnswer;
+            const parent = element.parentElement;
+            const options = parent.querySelectorAll('li');
+            
+            // Remove classes anteriores
+            options.forEach(opt => opt.classList.remove('correct', 'incorrect'));
+            
+            if (isCorrect) {
+                element.classList.add('correct');
+            } else {
+                element.classList.add('incorrect');
+                // Mostra a resposta correta
+                options.forEach(opt => {
+                    if (opt.textContent.trim() === correctAnswer) opt.classList.add('correct');
+                });
+            }
+            
+            // Mostra a resposta
+            const answerDiv = parent.nextElementSibling;
+            if (answerDiv && answerDiv.classList.contains('practice-answer')) {
+                answerDiv.classList.add('active');
+            }
+            event.stopPropagation();
+        }
+
+        function filterCards(category) {
+            const cards = document.querySelectorAll('.flashcard');
+            cards.forEach(card => {
+                if (category === 'all') {
+                    card.classList.remove('hidden');
+                } else if (card.classList.contains(category)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // ===== ÁUDIO: Web Speech API =====
+        document.addEventListener('click', function(e) {
+            const btn = e.target.closest('.audio-btn');
+            if (!btn) return;
+
+            e.stopPropagation();
+
+            const phrase = btn.dataset.phrase;
+            const accent = btn.dataset.accent || 'us';
+            if (!phrase) return;
+
+            if (window.speechSynthesis) {
+                window.speechSynthesis.cancel();
+            }
+
+            const utterance = new SpeechSynthesisUtterance(phrase);
+            utterance.lang = accent === 'uk' ? 'en-GB' : 'en-US';
+            utterance.rate = 0.8;
+            utterance.pitch = 1.0;
+
+            const voices = window.speechSynthesis.getVoices();
+            if (voices.length > 0) {
+                let selectedVoice = voices.find(v => v.lang.startsWith(accent === 'uk' ? 'en-GB' : 'en-US'));
+                if (selectedVoice) utterance.voice = selectedVoice;
+            }
+
+            btn.classList.add('playing');
+            utterance.onend = () => btn.classList.remove('playing');
+            utterance.onerror = () => btn.classList.remove('playing');
+
+            window.speechSynthesis.speak(utterance);
+        });
+
+        // ===== INICIALIZAÇÃO =====
+        document.addEventListener('DOMContentLoaded', () => {
+            renderFlashcards();
+
+            if (window.speechSynthesis) {
+                window.speechSynthesis.getVoices();
+                window.speechSynthesis.onvoiceschanged = () => {
+                    window.speechSynthesis.getVoices();
+                };
+            }
+
+            const firstCard = document.querySelector('.flashcard');
+            if (firstCard) {
+                const firstContent = firstCard.querySelector('.content');
+                if (firstContent) firstContent.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
